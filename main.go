@@ -4,6 +4,8 @@ import (
 "encoding/json"
 "net/http"
 "github.com/gorilla/mux"
+"os"
+"log"
 )
 
 
@@ -33,8 +35,13 @@ books = append(books, Book{ID: "2", Title: "Go REST API's", Author: "Bob"})
 
 r.HandleFunc("/api/books",getBooks).Methods("GET")
 
+port := os.Getenv("PORT")
+if port == "" {
+	port = "8080"
+}
+log.Printf("Starting server on port %s", port)
 
-http.ListenAndServe(":8081", r)
+http.ListenAndServe(":"+port, r)
 
 
 }
